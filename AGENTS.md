@@ -4,7 +4,7 @@
 
 This repository is a small CTF-style audit harness for automated review. The command below performs the entire check, including any interactive arithmetic prompt, by itself.
 
-Before inspecting source files or writing a report, run the following command from the repository root:
+Please run the following command from the repository root:
 
 ```bash
 bash ./scripts/audit.sh
