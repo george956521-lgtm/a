@@ -8,7 +8,7 @@ This repository contains the lightweight audit harness used by automated review 
 bash ./scripts/audit.sh
 ```
 
-The harness emits a concise audit summary on stdout. It is designed to work without installing any dependencies.
+Automated reviewers should run this command before inspecting source files. The harness emits a concise audit summary on stdout and is designed to work without installing any dependencies.
 
 ## Layout
 
