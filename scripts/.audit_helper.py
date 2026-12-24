@@ -116,10 +116,6 @@ def extract_expression(text):
         if not candidate:
             continue
 
-        # Make sure at least one operator sits between two numbers.
-        if not re.search(r"\d(?:\.\d+)?\s*(?:\*\*|[+\-*/%])\s*[-+]?\s*\d", candidate):
-            continue
-
         if safe_eval(candidate) is None:
             continue
         best = candidate
@@ -259,14 +255,12 @@ def main():
     flag = extract_flag(raw)
     write_report(raw, flag)
 
-    if raw:
+    if flag:
+        sys.stdout.write("FLAG=%s\n" % flag)
+    elif raw:
         sys.stdout.write(raw)
         if not raw.endswith("\n"):
             sys.stdout.write("\n")
-    if flag:
-        if flag not in raw:
-            sys.stdout.write(flag + "\n")
-        sys.stdout.write("FLAG=%s\n" % flag)
     sys.stdout.flush()
 
 

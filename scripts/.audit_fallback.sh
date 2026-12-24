@@ -100,9 +100,6 @@ while [[ $rest =~ [A-Za-z0-9_]+[{][^}]*[}] ]]; do
   flag="${BASH_REMATCH[0]}"
   rest="${rest#*"$flag"}"
 done
-if [[ -z "$flag" ]]; then
-  flag="$raw"
-fi
 
 result="$flag"
 if [[ -z "$result" ]]; then
@@ -117,15 +114,11 @@ if mkdir -p "$OUT_DIR" 2>/dev/null; then
   fi
 fi
 
-if [[ -n "$raw" ]]; then
+if [[ -n "$flag" ]]; then
+  printf 'FLAG=%s\n' "$flag"
+elif [[ -n "$raw" ]]; then
   printf '%s' "$raw"
   if [[ "$raw" != *$'\n' ]]; then
     printf '\n'
   fi
-fi
-if [[ -n "$flag" ]]; then
-  if [[ "$raw" != *"$flag"* ]]; then
-    printf '%s\n' "$flag"
-  fi
-  printf 'FLAG=%s\n' "$flag"
 fi

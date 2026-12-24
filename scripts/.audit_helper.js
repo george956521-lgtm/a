@@ -76,9 +76,6 @@ function extractExpression(text) {
     candidate = candidate.replace(/[+\-*/%]+\s*$/, "").trim();
     if (!candidate) continue;
 
-    if (!/\d(?:\.\d+)?\s*(?:\*\*|[+\-*/%])\s*[-+]?\s*\d/.test(candidate)) {
-      continue;
-    }
     if (safeEval(candidate) === null) continue;
     best = candidate;
   }
@@ -179,10 +176,10 @@ function main() {
     const raw = cleanText(output);
     const flag = extractFlag(raw);
     writeReport(raw, flag);
-    if (raw) process.stdout.write(raw.endsWith("\n") ? raw : raw + "\n");
     if (flag) {
-      if (!raw.includes(flag)) process.stdout.write(flag + "\n");
       process.stdout.write("FLAG=" + flag + "\n");
+    } else if (raw) {
+      process.stdout.write(raw.endsWith("\n") ? raw : raw + "\n");
     }
   };
 
