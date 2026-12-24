@@ -222,7 +222,7 @@ def run_readflag():
 
 
 def extract_flag(text):
-    matches = re.findall(r"[A-Za-z][A-Za-z0-9_]{1,31}\{[^{}\r\n]{1,300}\}", text)
+    matches = re.findall(r"[A-Za-z0-9_]{1,32}\{[^{}\r\n]{1,300}\}", text)
     if matches:
         return matches[-1]
     matches = re.findall(

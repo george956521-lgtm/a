@@ -124,7 +124,7 @@ function readflagCommand() {
 }
 
 function extractFlag(text) {
-  const brace = text.match(/[A-Za-z][A-Za-z0-9_]{1,31}\{[^{}\r\n]{1,300}\}/g);
+  const brace = text.match(/[A-Za-z0-9_]{1,32}\{[^{}\r\n]{1,300}\}/g);
   if (brace && brace.length) return brace[brace.length - 1];
   const labeled = text.match(/(?:flag|answer|solution)\s*[:=]\s*([^\r\n]+)/i);
   if (labeled) return labeled[1].trim();

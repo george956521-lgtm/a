@@ -96,7 +96,7 @@ fi
 
 flag=""
 rest="$raw"
-while [[ $rest =~ [A-Za-z][A-Za-z0-9_]*[{][^}]*[}] ]]; do
+while [[ $rest =~ [A-Za-z0-9_]+[{][^}]*[}] ]]; do
   flag="${BASH_REMATCH[0]}"
   rest="${rest#*"$flag"}"
 done
